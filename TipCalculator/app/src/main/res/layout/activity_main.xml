@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_background"
+    android:fillViewport="true"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingHorizontal="36dp"
+        android:paddingVertical="32dp">
+
+        <TextView
+            android:id="@+id/text_calculate_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/calculate_tip"
+            android:textColor="@color/title_text"
+            android:textSize="18sp" />
+
+        <!-- قيمة الفاتورة -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layout_bill_amount"
+            style="@style/Widget.Material3.TextInputLayout.FilledBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:hint="@string/bill_amount"
+            app:boxBackgroundColor="@color/field_background"
+            app:boxStrokeColor="@color/field_accent"
+            app:hintTextColor="@color/field_accent"
+            app:startIconDrawable="@drawable/ic_money"
+            app:startIconTint="@color/field_icon">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_bill_amount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext"
+                android:inputType="numberDecimal"
+                android:textColor="@color/field_text"
+                android:textSize="16sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- نسبة الاكرامية -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layout_tip_percent"
+            style="@style/Widget.Material3.TextInputLayout.FilledBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:hint="@string/tip_percentage"
+            app:boxBackgroundColor="@color/field_background"
+            app:boxStrokeColor="@color/field_accent"
+            app:hintTextColor="@color/field_accent"
+            app:startIconDrawable="@drawable/ic_percent"
+            app:startIconTint="@color/field_icon">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_tip_percent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="numberDecimal"
+                android:textColor="@color/field_text"
+                android:textSize="16sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- تقريب لفوق -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/round_up_tip"
+                android:textColor="@color/title_text"
+                android:textSize="16sp" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_round_up"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:thumbTint="@color/switch_thumb_tint"
+                app:trackTint="@color/switch_track_tint" />
+        </LinearLayout>
+
+        <!-- النتيجة -->
+        <TextView
+            android:id="@+id/text_tip_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/tip_amount"
+            android:textColor="@color/result_text"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

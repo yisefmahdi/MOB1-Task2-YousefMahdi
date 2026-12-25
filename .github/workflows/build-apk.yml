@@ -1,0 +1,48 @@
+name: Build Task 2 APKs
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build ${{ matrix.app }} APK
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - DiceRoller
+          - Lemonade
+          - TipCalculator
+          - Affirmations
+          - CoursesList
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+          cache-dependency-path: '${{ matrix.app }}/**/*.gradle*'
+
+      - name: Grant execute permission for gradlew
+        working-directory: ${{ matrix.app }}
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        working-directory: ${{ matrix.app }}
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-debug-APK
+          path: ${{ matrix.app }}/app/build/outputs/apk/debug/app-debug.apk

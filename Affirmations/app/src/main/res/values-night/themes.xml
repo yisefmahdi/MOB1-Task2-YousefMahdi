@@ -1,0 +1,10 @@
+<resources>
+    <style name="Base.Theme.Affirmations" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent_color</item>
+        <item name="android:colorBackground">@color/screen_background</item>
+        <item name="android:statusBarColor">@color/screen_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.Affirmations" parent="Base.Theme.Affirmations" />
+</resources>
